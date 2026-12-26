@@ -1,12 +1,12 @@
-
-import gymnasium as gym
 import numpy as np
 
-from qlearning import QLearningAgent
+from maze_env import GridMazeEnv
+from q_learning import QLearningAgent
 
-env = gym.make("Taxi-v4")
+env = GridMazeEnv()
 
 agent = QLearningAgent(num_states=env.observation_space.n, num_actions=env.action_space.n)
+
 
 num_episodes = 5000
 max_steps = 100
@@ -45,12 +45,13 @@ for episode in range(num_episodes):
 
     if (episode + 1) % 500 == 0:
         print(
-            f"Episode: {episode}/{num_episodes} "
+            f"Episode: {episode + 1}/{num_episodes} "
             f"Avg Reward: {np.mean(episode_rewards[-100:]):.2f} "
-            f"Success Rate: {np.mean(episode_successes[-100:]) * 100:.2f}% "
+            f"Success Rate: "
+            f"{np.mean(episode_successes[-100:]) * 100:.2f}% "
             f"Epsilon: {agent.epsilon:.4f}"
         )
 
-agent.save("taxi_q_table.npy")
+agent.save("maze_q_table.npy")
 
 env.close()
