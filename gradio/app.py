@@ -1,15 +1,26 @@
-
 from replay import clear_agent, evaluate_agent
 from training import train_agent
 
+import spaces
 import gradio as gr
 
+
+@spaces.GPU(duration=1)
+def zerogpu_placeholder():
+    pass
 
 def update_maze_reward_visibility(env_name):
     return gr.update(visible=env_name == "Maze")
 
 
 with gr.Blocks(title="Q-Learning Playground") as demo:
+    gr.Button(visible=False).click(
+        fn=zerogpu_placeholder,
+        inputs=[],
+        outputs=[],
+        api_name=False,
+    )
+
     gr.Markdown(
         """
         # Q-Learning Playground
