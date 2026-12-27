@@ -1,0 +1,6 @@
+configuration,step_reward,collision_reward,goal_reward,success_rate,avg_reward,successful_avg_steps
+Baseline,-1,-5,20,100.0,5.0,16.0
+Mild collision penalty,-1,-1,20,100.0,5.0,16.0
+Strong collision penalty,-1,-10,20,100.0,5.0,16.0
+No movement penalty,0,-5,20,100.0,20.0,16.0
+Larger goal reward,-1,-5,50,100.0,35.0,16.0
