@@ -1,23 +1,21 @@
+from pathlib import Path
+
+import gymnasium as gym
 import numpy as np
 
-from maze_env import GridMazeEnv
-from q_learning import QLearningAgent
+from qlearning.q_learning import QLearningAgent
 
-env = GridMazeEnv(render_mode="human")
+ROOT = Path(__file__).resolve().parents[2]
+Q_TABLE_PATH = ROOT / "artifacts" / "q_tables" / "frozenlake_q_table.npy"
 
-agent = QLearningAgent(num_states=env.observation_space.n,num_actions=env.action_space.n)
+env = gym.make("FrozenLake-v1", is_slippery=False)
 
-agent.load("maze_q_table.npy")
+agent = QLearningAgent(num_states=env.observation_space.n, num_actions=env.action_space.n)
+
+agent.load(Q_TABLE_PATH)
 
 num_eval_episodes = 5
 max_steps = 100
-
-action_names = {
-    0: "UP",
-    1: "DOWN",
-    2: "LEFT",
-    3: "RIGHT",
-}
 
 eval_rewards = []
 eval_successes = []
@@ -33,8 +31,6 @@ for episode in range(num_eval_episodes):
     success = False
 
     print(f"\nEpisode {episode}")
-    # print("Initial maze:")
-    env.render()
 
     for step in range(max_steps):
 
@@ -43,16 +39,9 @@ for episode in range(num_eval_episodes):
         next_state, reward, terminated, truncated, info = env.step(action)
 
         total_reward += reward
-
-        print(
-            # f"Action: {action_names[action]} "
-            # f"Position: {info['position']} "
-            f"Reward: {reward}\n"
-        )
-
         state = next_state
 
-        if terminated:
+        if terminated and reward > 0:
             success = True
 
         if terminated or truncated:

@@ -25,12 +25,15 @@ class GridMazeEnv(gym.Env):
         self.goal = (5, 5)
         self.obstacles = {
             (0, 2),
+            (0, 4),
             (1, 2),
             (2, 2),
             (2, 4),
-            (3, 1),
             (3, 2),
-            (4, 4)
+            (3, 4),
+            (4, 4),
+            (5, 2),
+            (5, 4)
         }
 
         self.step_reward = step_reward

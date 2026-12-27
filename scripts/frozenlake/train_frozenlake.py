@@ -1,9 +1,14 @@
+from pathlib import Path
+
+import gymnasium as gym
 import numpy as np
 
-from maze_env import GridMazeEnv
-from q_learning import QLearningAgent
+from qlearning.q_learning import QLearningAgent
 
-env = GridMazeEnv()
+ROOT = Path(__file__).resolve().parents[2]
+Q_TABLE_PATH = ROOT / "artifacts" / "q_tables" / "frozenlake_q_table.npy"
+
+env = gym.make("FrozenLake-v1", is_slippery=False)
 
 agent = QLearningAgent(num_states=env.observation_space.n, num_actions=env.action_space.n)
 
@@ -32,7 +37,7 @@ for episode in range(num_episodes):
         state = next_state
         total_reward += reward
 
-        if terminated:
+        if terminated and reward > 0:
             success = True
 
         if terminated or truncated:
@@ -52,6 +57,7 @@ for episode in range(num_episodes):
             f"Epsilon: {agent.epsilon:.4f}"
         )
 
-agent.save("maze_q_table.npy")
+Q_TABLE_PATH.parent.mkdir(parents=True, exist_ok=True)
+agent.save(Q_TABLE_PATH)
 
 env.close()

@@ -1,11 +1,17 @@
-import gymnasium as gym
+from pathlib import Path
+
 import numpy as np
 
-from q_learning import QLearningAgent
+from qlearning.maze_env import GridMazeEnv
+from qlearning.q_learning import QLearningAgent
 
-env = gym.make("Taxi-v4")
+ROOT = Path(__file__).resolve().parents[2]
+Q_TABLE_PATH = ROOT / "artifacts" / "q_tables" / "maze_q_table.npy"
+
+env = GridMazeEnv()
 
 agent = QLearningAgent(num_states=env.observation_space.n, num_actions=env.action_space.n)
+
 
 num_episodes = 5000
 max_steps = 100
@@ -44,12 +50,14 @@ for episode in range(num_episodes):
 
     if (episode + 1) % 500 == 0:
         print(
-            f"Episode: {episode}/{num_episodes} "
+            f"Episode: {episode + 1}/{num_episodes} "
             f"Avg Reward: {np.mean(episode_rewards[-100:]):.2f} "
-            f"Success Rate: {np.mean(episode_successes[-100:]) * 100:.2f}% "
+            f"Success Rate: "
+            f"{np.mean(episode_successes[-100:]) * 100:.2f}% "
             f"Epsilon: {agent.epsilon:.4f}"
         )
 
-agent.save("taxi_q_table.npy")
+Q_TABLE_PATH.parent.mkdir(parents=True, exist_ok=True)
+agent.save(Q_TABLE_PATH)
 
 env.close()
